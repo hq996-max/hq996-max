@@ -1,6 +1,6 @@
-![Hudson Luo · Product Design + AI](./profile.svg)
+![Hudson Luo · Product Design + AI](./welcome.svg)
 
-## 你好，我是 Hudson Luo
+## 嗨，欢迎来串门 👋
 
 我做产品，喜欢探索业务里的人、信息和流程是怎么联系起来的。
 
