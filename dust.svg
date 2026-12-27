@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420">
 <title>Hudson Luo · Product Design + AI</title>
 <style>
-@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-7px,-11px)}}
-@keyframes breathe{0%,100%{opacity:1}50%{opacity:.75;transform:translate(1px,1px)}}
-.cat{animation:float 7s ease-in-out infinite}.dust{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.93;transform:translate(.5px,.5px)}}
+.dust{animation:breathe 7s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(prefers-color-scheme:dark){
 rect{fill:#0d1117} text:first-child{fill:#f2f6ff} text:last-child{fill:#9cbcff}
