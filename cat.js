@@ -8,7 +8,12 @@
   const layers = lightInk.map(() => []);
   const points = window.cloud;
   for (let i = 0; i < points.length; i += 3) {
-    layers[points[i+2]].push({x:points[i], y:points[i+1], dx:0, dy:0});
+    const x=points[i], y=points[i+1];
+    const body=Math.max(0,Math.min(1,Math.max((y-435)/150,(x-575)/160)));
+    const loose=body*(.12+.88*((i*0.618034)%1)**3);
+    const angle=i*2.399963;
+    const spread=loose*(x>680 ? 33 : 24);
+    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, dx:0,dy:0});
   }
   let scale, width, height, pointer, frame, last, pulse=-1000, visible=true;
   function schedule() {
@@ -22,7 +27,7 @@
     last = now;
     const colors = dark.matches ? darkInk : lightInk;
     const t=now*.001;
-    const strength=.076+.053*Math.exp(-(now-pulse)/210);
+    const strength=.175+.105*Math.exp(-(now-pulse)/210);
     ctx.clearRect(0,0,width,height);
     ctx.save();
     ctx.translate(width/2,height/2);
@@ -31,13 +36,13 @@
     for (let i=0; i<layers.length; i++) {
       ctx.fillStyle = colors[i];
       const size = [2.5,3.1,3.9,4.9][i];
-      const drift=quiet.matches ? 0 : [1.42,1.13,.85,.65][i];
+      const drift=quiet.matches ? 0 : [3.8,3.1,2.25,1.65][i];
       for (const p of layers[i]) {
         let x=0, y=0;
         if (pointer && !quiet.matches) {
           const u=p.x-pointer.x, v=p.y-pointer.y;
           // A tiny rotation preserves density even in the center of the face.
-          const q=(u*u+v*v)/(85*85);
+          const q=(u*u+v*v)/(103*103);
           if (q<1) {
             const f=strength*(1-q)**2;
             x=-v*f;
@@ -46,8 +51,9 @@
         }
         p.dx+=(x-p.dx)*amount;
         p.dy+=(y-p.dy)*amount;
-        const ax=drift*.6*Math.sin(t*1.07+p.y*.019+p.x*.008+i);
-        const ay=drift*.8*Math.cos(t*1.31+p.x*.014-p.y*.009+i);
+        const sway=drift*(1+2.25*p.loose);
+        const ax=sway*.6*Math.sin(t*1.07+p.y*.019+p.x*.008+i);
+        const ay=sway*.8*Math.cos(t*1.31+p.x*.014-p.y*.009+i);
         ctx.fillRect(p.x+p.dx+ax,p.y+p.dy+ay,size,size);
       }
     }
