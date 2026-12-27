@@ -13,7 +13,7 @@
     const loose=body*(.12+.88*((i*0.618034)%1)**3);
     const angle=i*2.399963;
     const spread=loose*(x>680 ? 33 : 24);
-    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, response:.32+.78*((i*.754877666)%1), dx:0,dy:0});
+    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, response:.12+1.0*((i*.754877666)%1), dx:0,dy:0});
   }
   let scale, width, height, pointer, frame, last, pulse=-Infinity, visible=true;
   function schedule() {
@@ -23,11 +23,11 @@
     frame = 0;
     if (!visible) return;
     if (!quiet.matches && now-last < (pointer ? 15 : 32)) { schedule(); return; }
-    const amount = quiet.matches ? 1 : 1 - Math.exp(-Math.min(40, now - last || 16) / (pointer ? 42 : 118));
+    const amount = quiet.matches ? 1 : 1 - Math.exp(-Math.min(40, now - last || 16) / (pointer ? 36 : 155));
     last = now;
     const colors = dark.matches ? darkInk : lightInk;
     const t=now*.001;
-    const strength=.69+.14*Math.sin(t*3.6)+.49*Math.exp(-(now-pulse)/320);
+    const strength=.88+.21*Math.sin(t*3.6)+.61*Math.exp(-(now-pulse)/320);
     ctx.clearRect(0,0,width,height);
     ctx.save();
     ctx.translate(width/2,height/2);
@@ -41,11 +41,12 @@
         let x=0, y=0;
         if (pointer && !quiet.matches) {
           const u=p.x-pointer.x, v=p.y-pointer.y;
-          // Rotate each ring without changing its radius or opening a hole.
-          const q=(u*u+v*v)/(156*156);
+          // Spread softly, keeping the center populated and the edge continuous.
+          const q=(u*u+v*v)/(178*178);
           if (q<1) {
             const f=strength*p.response*(1-q)**2;
-            const sin=Math.sin(f), cos=Math.cos(f)-1;
+            const stretch=1+.57*f;
+            const sin=stretch*Math.sin(f), cos=stretch*Math.cos(f)-1;
             x=u*cos-v*sin;
             y=u*sin+v*cos;
           }
