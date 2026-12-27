@@ -13,9 +13,9 @@
     const loose=body*(.12+.88*((i*0.618034)%1)**3);
     const angle=i*2.399963;
     const spread=loose*(x>680 ? 33 : 24);
-    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, dx:0,dy:0});
+    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, response:.32+.78*((i*.754877666)%1), dx:0,dy:0});
   }
-  let scale, width, height, pointer, frame, last, pulse=-1000, visible=true;
+  let scale, width, height, pointer, frame, last, pulse=-Infinity, visible=true;
   function schedule() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
@@ -23,11 +23,11 @@
     frame = 0;
     if (!visible) return;
     if (!quiet.matches && now-last < (pointer ? 15 : 32)) { schedule(); return; }
-    const amount = quiet.matches ? 1 : 1 - Math.exp(-Math.min(40, now - last || 16) / 65);
+    const amount = quiet.matches ? 1 : 1 - Math.exp(-Math.min(40, now - last || 16) / (pointer ? 42 : 118));
     last = now;
     const colors = dark.matches ? darkInk : lightInk;
     const t=now*.001;
-    const strength=.175+.105*Math.exp(-(now-pulse)/210);
+    const strength=.69+.14*Math.sin(t*3.6)+.49*Math.exp(-(now-pulse)/320);
     ctx.clearRect(0,0,width,height);
     ctx.save();
     ctx.translate(width/2,height/2);
@@ -41,12 +41,13 @@
         let x=0, y=0;
         if (pointer && !quiet.matches) {
           const u=p.x-pointer.x, v=p.y-pointer.y;
-          // A tiny rotation preserves density even in the center of the face.
-          const q=(u*u+v*v)/(103*103);
+          // Rotate each ring without changing its radius or opening a hole.
+          const q=(u*u+v*v)/(156*156);
           if (q<1) {
-            const f=strength*(1-q)**2;
-            x=-v*f;
-            y=u*f;
+            const f=strength*p.response*(1-q)**2;
+            const sin=Math.sin(f), cos=Math.cos(f)-1;
+            x=u*cos-v*sin;
+            y=u*sin+v*cos;
           }
         }
         p.dx+=(x-p.dx)*amount;
@@ -81,7 +82,7 @@
   function reset() {clearTimeout(timer); pointer=null; schedule()}
   canvas.addEventListener('pointermove', nudge);
   canvas.addEventListener('pointerdown', e=>{pulse=performance.now(); nudge(e)});
-  canvas.addEventListener('pointerup', e=>{if (e.pointerType!=='mouse') timer=setTimeout(reset,115)});
+  canvas.addEventListener('pointerup', e=>{if (e.pointerType!=='mouse') timer=setTimeout(reset,210)});
   canvas.addEventListener('pointercancel', reset);
   canvas.addEventListener('pointerleave', e=>{if (e.pointerType!=='touch') reset()});
   window.addEventListener('blur', reset);
