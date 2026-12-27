@@ -1,24 +1,39 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./hero-v2-still.svg">
-  <img src="./hero-v2.svg" alt="Hudson Luo · Product Design + AI" width="100%">
-</picture>
+<a href="https://hq996-max.github.io/hq996-max/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./dust-still.svg">
+    <img src="./dust.svg" width="100%" alt="Hudson Luo · 产品设计与 AI 开发 · 点击进入粒子猫互动页">
+  </picture>
+</a>
 
-## 嗨，欢迎来串门 👋
+[互动粒子猫 ↗](https://hq996-max.github.io/hq996-max/)　 · 　[体验业务 Demo ↗](https://hq996-max.github.io/hq996-max/flow.html)
 
-我做产品，喜欢探索业务里的人、信息和流程是怎么连起来的。
+## 你好，我是 Hudson Luo
 
-**明明确认过了，怎么还要再问一遍？**
+我做产品，喜欢顺着一次点击，弄清业务里的人、信息和规则是怎么连起来的。
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./flow-still.svg">
-  <img src="./flow.svg" alt="问清需求，理顺关系，验证想法" width="100%">
-</picture>
+我做过嵌入式软件，学过算法，也做过医疗信息系统的配套产品和小程序。设计一个「提交」按钮时，我会同时想两件事：点下去的人怎么知道提交成功了？接手的人又需要看到哪些信息，才能继续往下做？
 
-我会顺着这条消息往回找。谁做了确认？结果记在哪儿？下一个接手的人能看到吗？
+### 我怎么做产品
 
-如果结果藏在群聊里，我会用 AI 做个原型，把它放到交接页面上，再请双方试试能不能少问这一句。
+我通常会跳过静态 UI 稿，直接写一个**能操作的 HTML Demo**，填上接近真实业务的样例数据，再换几个角色走一遍。
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./footer-v2-still.svg">
-  <img src="./footer-v2.svg" alt="小猫追着星光跑过夜色" width="100%">
-</picture>
+拿待办列表来说，三条短标题怎么排都好看。换成五十条长短不一、状态各异的记录，才看得出哪些信息该突出，哪些可以收起来。
+
+切换到审核员视角，我想一眼找到最急的那条。换成提交人，我想知道申请为什么被退回，点开后能不能直接改。
+
+**AI 帮我快速试出几种做法，取舍靠审美，也靠对业务的理解。** 有时需要调整排版，有时得重新想想，这一步到底该由谁来做。
+
+原型跑顺后，我把角色权限、状态变化、异常处理和验收标准写进产品手册。这样，开发时每个功能都有依据，做完还能用同一组数据逐项验证。
+
+<details>
+<summary><strong>展开产品手册示例 · 一次退回，两种视角</strong></summary>
+
+一张资料库权限申请缺少使用范围。试着分别用审核员和提交人的身份走完这次交接。
+
+1. **退回** · 审核员必须写明原因，退回后由提交人处理。
+2. **补填** · 提交人能在原单上看到原因和已填内容。切换角色再回来，草稿仍在。
+3. **重提** · 审核员只收到一条待办，能核对原单和修改记录。
+
+[亲手走一遍这个流程 →](https://hq996-max.github.io/hq996-max/flow.html)
+
+</details>
