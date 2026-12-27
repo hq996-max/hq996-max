@@ -1,7 +1,7 @@
-<a href="https://hq996-max.github.io/hq996-max/?v=eb26b97" title="打开 Hudson Luo 的互动主页">
+<a href="https://hq996-max.github.io/hq996-max/?v=drift3" title="打开 Hudson Luo 的互动主页">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./dust-still.svg">
-    <img src="./dust.svg" width="100%" alt="Hudson Luo · Product Design + AI · 点开横幅，与粒子猫互动">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./dust-still.svg?v=3">
+    <img src="./dust.svg?v=3" width="100%" alt="Hudson Luo · Product Design + AI · 点开横幅，与粒子猫互动">
   </picture>
 </a>
 
