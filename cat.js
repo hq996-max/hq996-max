@@ -27,7 +27,7 @@
     last = now;
     const colors = dark.matches ? darkInk : lightInk;
     const t=now*.001;
-    const strength=.88+.21*Math.sin(t*3.6)+.61*Math.exp(-(now-pulse)/320);
+    const strength=1+.045*Math.sin(t*3.6)+.37*Math.exp(-(now-pulse)/385);
     ctx.clearRect(0,0,width,height);
     ctx.save();
     ctx.translate(width/2,height/2);
@@ -41,11 +41,14 @@
         let x=0, y=0;
         if (pointer && !quiet.matches) {
           const u=p.x-pointer.x, v=p.y-pointer.y;
-          // Spread softly, keeping the center populated and the edge continuous.
-          const q=(u*u+v*v)/(178*178);
+          // Push away from the cursor, feathering the rim across many radii.
+          const q=(u*u+v*v)/(252*252);
           if (q<1) {
-            const f=strength*p.response*(1-q)**2;
-            const stretch=1+.57*f;
+            const falloff=(1-q)**2;
+            const radius=Math.max(.001,Math.hypot(u,v));
+            const push=(48+55*p.response)*strength*falloff;
+            const f=.32*strength*p.response*falloff;
+            const stretch=1+push/radius;
             const sin=stretch*Math.sin(f), cos=stretch*Math.cos(f)-1;
             x=u*cos-v*sin;
             y=u*sin+v*cos;
