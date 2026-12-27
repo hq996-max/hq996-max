@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hudson Luo · 产品实验室</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8ff;color:#111b33;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}a:hover,button:hover{color:#1749da}a:focus-visible,button:focus-visible{outline:3px solid #2963ef;outline-offset:5px}header,main,footer{width:min(88%,1310px);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;font-size:14px}header{border-bottom:1px solid #d9e1f1}header strong{font-size:19px;letter-spacing:-.7px}footer{border-top:1px solid #d9e1f1;color:#536780}main{display:grid;grid-template-columns:42% 58%;align-items:center;min-height:calc(100svh - 168px)}h1{font:600 clamp(52px,6.3vw,103px)/1.05 Arial,sans-serif;letter-spacing:-.064em;margin:15px 0 25px}p{max-width:26em;color:#455571;margin:0 0 28px;text-wrap:pretty}.intro{padding:38px 0}.label{color:#2858cb;letter-spacing:.04em;font:500 16px/1.5 system-ui}.demo{display:inline-block;background:#214ed9;color:#fff;border-radius:30px;padding:11px 23px;font-size:15px}.demo:hover{background:#163db7;color:white}.stage{position:relative;width:100%;aspect-ratio:1.12;max-height:74svh}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#play{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;touch-action:pan-y;cursor:crosshair}footer button{background:none;border:0;padding:7px 0;white-space:nowrap}footer span{margin-right:12px}
+@media(max-width:800px){main{grid-template-columns:100%;min-height:auto}.stage{grid-row:1;max-height:46vh}.intro{padding:8px 0 34px}h1{margin:7px 0 16px;font-size:clamp(43px,11vw,65px)}header,footer{padding:12px 0;font-size:12px}header strong{font-size:16px}p{font-size:15px;margin-bottom:19px}.label{font-size:14px}}
+</style>
+<header><strong>产品实验室</strong><a href="https://github.com/hq996-max">GitHub ↗</a></header>
+<main><section class="intro"><div class="label">Product Design + AI</div><h1>Hudson Luo</h1>
+<p>我做产品，喜欢研究一次点击背后，信息怎么从一个人手里传到另一个人手里。</p>
+<p>一条申请被退回以后，原来的内容还在吗？改完再交，审核人的待办会不会多出一条？来换个角色，亲手试试。</p>
+<a class="demo" href="flow.html">体验退回与重提　→</a></section>
+<div class="stage"><canvas id="sky"></canvas><canvas id="cat"></canvas><button id="play" aria-label="点一下，让粒子猫散开再聚拢"></button></div></main>
+<footer><span>划过猫咪拨开粒子，轻点让它散开再重聚</span><button id="pause">暂停动效</button></footer>
+<script src="points.js"></script><script src="orbit.js"></script>
+<script>
+const $=id=>document.getElementById(id),cv=$('cat'),ctx=cv.getContext('2d'),play=$('play'),pause=$('pause'),palette=['#87b3ff','#5289fc','#275bea','#0b38c5'];
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, pointer=null, burst=-10, clock=0,last=0,size=0,width,height,frame,stopSky;
+const dots=palette.map(()=>[]),s=window.cloud;
+for(let i=0;i<s.length;i+=3){const angle=i*2.39996,r=60+(i%397);dots[s[i+2]].push([s[i],s[i+1],Math.sin(angle)*r,Math.cos(angle)*r,0,0])}
+function draw(now){
+ const dt=Math.min(.045,(now-last)/1000);last=now;
+ if(!paused)clock+=dt;else burst=-10;
+ const t=Math.min(1,(clock-burst)/2.3),explode=Math.sin(t*Math.PI)*Math.pow(1-t,1.7)*2.1;
+ ctx.clearRect(0,0,width,height);
+ ctx.save();ctx.translate(width/2,height/2);ctx.scale(size,size);ctx.translate(-530,-475);
+ const fall=1-Math.exp(-dt*11),wave=Math.sin(clock*1.25)*9;
+ for(let k=0;k<4;k++){
+  ctx.fillStyle=palette[k];const r=[2.7,3.3,4.15,5.2][k];
+  for(const d of dots[k]){
+   let x=d[0],y=d[1],tx=0,ty=0;
+   if(pointer){let a=x-pointer.x,b=y-pointer.y,m=a*a+b*b;if(m<26896){let f=190/(Math.sqrt(m)+6)-1;tx=a*f;ty=b*f}}
+   d[4]+=(tx-d[4])*fall;d[5]+=(ty-d[5])*fall;
+   let w=wave+Math.sin(x*.008+clock*1.4+y*.004)*(k===0?14:3);
+   ctx.fillRect(x+d[4]+explode*d[2],y+d[5]+w+explode*d[3],r*.94,r*.94)
+  }
+ }
+ ctx.restore();if(!paused)frame=requestAnimationFrame(draw)
+}
+function fit(){const scale=Math.min(2,devicePixelRatio);width=cv.clientWidth;height=cv.clientHeight;cv.width=width*scale;cv.height=height*scale;ctx.setTransform(scale,0,0,scale,0,0);size=Math.min(width/1160,height/1080);if(paused)draw(performance.now())}
+function loop(){cancelAnimationFrame(frame);stopSky?.();$('sky').hidden=paused;pause.textContent=paused?'开启动效':'暂停动效';if(!paused && window.startOrbit)stopSky=window.startOrbit($('sky'));draw(performance.now())}
+play.onpointermove=e=>{const q=play.getBoundingClientRect();pointer={x:(e.clientX-q.left-width/2)/size+530,y:(e.clientY-q.top-height/2)/size+475}}
+play.onpointerleave=play.onpointercancel=()=>pointer=null;
+play.onclick=()=>{pointer=null;if(paused){paused=false;loop()}burst=clock};
+pause.onclick=()=>{paused=!paused;pointer=null;loop()};
+new ResizeObserver(fit).observe(play);fit();loop()
+</script></html>
+
