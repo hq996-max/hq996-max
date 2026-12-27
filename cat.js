@@ -13,7 +13,7 @@
     const loose=body*(.12+.88*((i*0.618034)%1)**3);
     const angle=i*2.399963;
     const spread=loose*(x>680 ? 33 : 24);
-    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, response:.12+1.0*((i*.754877666)%1), dx:0,dy:0});
+    layers[points[i+2]].push({x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle), loose, core:(i*.39137827)%1<.34, response:.12+1.0*((i*.754877666)%1), dx:0,dy:0});
   }
   let scale, width, height, pointer, frame, last, pulse=-Infinity, visible=true;
   function schedule() {
@@ -46,8 +46,8 @@
           if (q<1) {
             const falloff=(1-q)**2;
             const radius=Math.max(.001,Math.hypot(u,v));
-            const push=(48+55*p.response)*strength*falloff;
-            const f=.32*strength*p.response*falloff;
+            const push=(p.core ? .055*radius : 48+55*p.response)*strength*falloff;
+            const f=(p.core ? .67 : .32)*strength*p.response*falloff;
             const stretch=1+push/radius;
             const sin=stretch*Math.sin(f), cos=stretch*Math.cos(f)-1;
             x=u*cos-v*sin;
