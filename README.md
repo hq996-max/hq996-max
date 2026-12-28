@@ -1,15 +1,10 @@
-<a href="https://hq996-max.github.io/hq996-max/" title="Open the interactive portfolio">
+<a href="https://hq996-max.github.io/hq996-max/" title="Play with the cat">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./flow-static-en.svg">
-    <img width="100%" src="./flow-profile-en.svg" alt="Hudson Luo · Product Design — Explore the live site">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./embrace-still.svg">
+    <img width="100%" src="./embrace.svg" alt="Hudson Luo · Product designer — A cat catches a butterfly and turns into a hug. Play with the cat.">
   </picture>
 </a>
 
-<details>
-<summary><b>How I design products</b></summary>
+I like the moment a tidy layout meets fifty messy records.
 
-I start in the browser. I use AI to explore layouts, then fill each prototype with realistic data and try it from different roles. Can someone find the one item that needs attention when three records become fifty?
-
-I refine the hierarchy and interactions, document permissions and edge cases, then test the finished product against the same scenarios.
-
-</details>
+I usually skip the mockup and go straight to the browser. I try a long name, a missing date, a second person picking up where the first left off. That’s when I find out what the design still needs.
