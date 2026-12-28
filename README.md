@@ -1,7 +1,7 @@
 <a href="https://hq996-max.github.io/hq996-max/" title="Play with the cat">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./embrace-still.svg">
-    <img width="100%" src="./embrace.svg" alt="Hudson Luo · Product designer — A cat catches a butterfly and turns into a hug. Play with the cat.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./drift-still.svg">
+    <img width="100%" src="./drift.svg" alt="Hudson Luo · Product designer — A cat catches a butterfly and turns into a hug. Play with the cat.">
   </picture>
 </a>
 
