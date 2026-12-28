@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hudson Luo · 产品设计与 AI 开发</title>
-<meta name="description" content="我是 Hudson Luo，做产品，也写代码。我用可交互的 HTML 原型探索业务关系，用接近真实场景的数据打磨体验。">
+<title>Hudson Luo · Product Design</title>
+<meta name="description" content="Hudson Luo, product designer. Explore an interactive portrait drawn with 20,062 particles.">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light dark;--paper:#f7f9fe;--ink:#101e39;--body:#435572;--blue:#2459d9;--line:#d6e1f3}
@@ -33,6 +33,9 @@ h2{font-size:18px;display:flex;align-items:center;gap:12px;line-height:1.4;margi
  .intro p{max-width:none}canvas{grid-row:1;max-height:40svh}
  .process{grid-template-columns:1fr;gap:28px;padding:28px 0 42px}h2{margin-bottom:9px}
 }
+.intro .hint{font-size:14px;color:var(--blue);margin-top:24px}
+@media(min-width:851px){.hero{min-height:calc(100svh - 86px)}}
+body{background:radial-gradient(ellipse at 74% 50%,#3985ff1a,transparent 49%),var(--paper)}
 </style>
 </head>
 <body>
@@ -43,28 +46,12 @@ h2{font-size:18px;display:flex;align-items:center;gap:12px;line-height:1.4;margi
 <main>
 <section class="hero">
 <div class="intro">
-<div class="label" lang="en">Product Design + AI</div>
+<div class="label" lang="en">Product Design</div>
 <h1>Hudson Luo</h1>
-<p>我做产品，也写代码。我学过算法，写过嵌入式软件，做过医疗信息系统的配套产品和小程序。</p>
-<p>设计界面时，我喜欢先理清业务里的人和数据。谁要做判断，需要看什么信息，操作后哪些状态会改变？想清楚这些，才知道什么该放在第一屏。</p>
-</div>
-<canvas id="cat" role="img" aria-label="蓝色粒子猫，粒子缓慢浮动，划过或轻触时会绕指针散开，移开后复原"></canvas>
-</section>
-<section class="process" aria-label="我怎么做产品">
-<article>
-<h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.1m3 0h.1M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5"/></svg>在浏览器里做原型</h2>
-<p>我通常跳过静态设计稿，直接用 HTML、CSS 和 JavaScript 搭出能操作的原型。填入接近真实业务的样例数据，再换几个角色走一遍，从空列表一直试到几十条记录挤满屏幕。</p>
-</article>
-<article>
-<h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></svg>用审美和业务做取舍</h2>
-<p>AI 帮我快速试出多种布局。我会看第一眼落在哪里，再判断那是不是用户此刻最需要的信息。调字重、改间距，有时还要把一个藏得太深的操作移到决策发生的地方。</p>
-</article>
-<article>
-<h2><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h15v14H5a2 2 0 0 0 0 4h15v-4M8 3v14m4-9h4m-4 4h2"/></svg>把判断写进产品手册</h2>
-<p>交互定下来后，我把字段含义、角色权限、状态转换和异常处理写成可验收的规则。开发时按模块实现，再用原型阶段的同一组数据做回归测试，核对每条路径的结果。</p>
-</article>
-</section>
-</main>
+<p>I design products in the browser. I start with a working prototype, fill it with realistic data, and watch where people pause.</p>
+<p class="hint">Move your pointer or tap the cat to scatter the particles.</p></div>
+<canvas id="cat" role="img" aria-label="A blue particle cat that responds to touch and pointer movement"></canvas>
+</section></main>
 <script src="points.js"></script>
 <script src="cat.js?v=drift7"></script>
 </body>
