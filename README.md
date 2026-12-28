@@ -1,11 +1,7 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./still.svg">
-  <img width="100%" src="./profile.svg" alt="Hudson Luo · Product Design">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./flow-static.svg">
+  <img width="100%" src="./flow-profile.svg" alt="Hudson Luo · Product Design · 把复杂，留给设计。观察、原型、打磨。">
 </picture>
-
-## 把复杂，留给设计。
-
-我用可以操作的原型探索业务。填入数据，换个角色，看看人会在哪里停顿。那一刻，往往就是设计的起点。
 
 <details>
 <summary><b>我怎样打磨一个产品</b></summary>
