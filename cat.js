@@ -16,21 +16,31 @@
     const body=clamp(Math.max((y-435)/150,(x-575)/160)),loose=body*(.12+.88*((i*.618034)%1)**3);
     const spread=loose*(x>680?33:24);
     const a=cloud[i+2],b=v%8;
+    const x0=x+spread*Math.cos(angle),y0=y+spread*Math.sin(angle);
+    const x1=(v>>14)-96,y1=((v>>3)&2047)-64;
+    // Cache the spatial part of the two oscillators in both resting poses.
+    const X=y0*.019+x0*.008+a,Y=x0*.014-y0*.009+a;
+    const U=y1*.019+x1*.008+a,V=x1*.014-y1*.009+a;
+    const gain=[3.8,3.1,2.25,1.65][a]*(1+2.25*loose);
     buckets[a*5+b].push({
-      x:x+spread*Math.cos(angle),y:y+spread*Math.sin(angle),
+      x:x0,y:y0,
+      sx:gain*Math.sin(X),cx:gain*Math.cos(X),sy:gain*Math.sin(Y),cy:gain*Math.cos(Y),
+      su:1.65*Math.sin(U),cu:1.65*Math.cos(U),sv:1.65*Math.sin(V),cv:1.65*Math.cos(V),
       u:(v>>14)-96,v:((v>>3)&2047)-64,loose,
       phase:Math.sin(angle),arc:Math.cos(angle*.37),
-      delay:(x/1250)*.16+.06*((k*.8327)%1),
+      delay:Math.min(.22,(x/1250)*.16+.06*((k*.8327)%1)),
       core:(i*.39137827)%1<.36,response:.12+(i*.754877666)%1,dx:0,dy:0
     });
   }
   let width,height,scale,frame=0,visible=true,last=0,goal=0,progress=0,pointer=null,pulse=-Infinity,timer;
-  function schedule(){if(!frame&&visible)frame=requestAnimationFrame(paint)}
+  function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(paint)}
   function paint(now){
     frame=0;
     if(!visible)return;
     const dt=Math.min(48,now-last||16),reduced=quiet.matches;
-    if(!reduced&&dt<(pointer||progress!==goal?14:32)){schedule();return}
+    // Use every available display tick. The motion clock is independent of refresh rate.
+    const sx=Math.sin(now*.00107),cx=Math.cos(now*.00107);
+    const sy=Math.sin(now*.00131),cy=Math.cos(now*.00131);
     last=now;
     progress=reduced?goal:progress+Math.sign(goal-progress)*Math.min(dt/1040,Math.abs(goal-progress));
     const t=smooth(progress),turn=4*t*(1-t),colors=palettes[+dark.matches];
@@ -47,11 +57,27 @@
       ctx.globalAlpha=mix(1,[.13,.54,.74,.95,1][b],t);
       if(ctx.globalAlpha<.02)continue;
       for(const p of buckets[j]){
-        const f=turn?smooth(clamp((progress-p.delay)/.78)):t;
-        const bend=4*f*(1-f);
-        const px=mix(p.x,p.u,f),py=mix(p.y,p.v,f);
-        const bx=px+bend*(p.phase*64-(py-475)*.39);
-        const by=py+bend*(p.arc*52+(px-530)*.37);
+        let bx,by,ax,ay;
+        if(turn){
+          const f=smooth(clamp((progress-p.delay)/.78)),bend=4*f*(1-f);
+          const px=mix(p.x,p.u,f),py=mix(p.y,p.v,f);
+          bx=px+bend*(p.phase*64-(py-475)*.39);
+          by=py+bend*(p.arc*52+(px-530)*.37);
+          const sway=drift*(1+2.25*p.loose*(1-t));
+          ax=sway*.6*Math.sin(now*.00107+by*.019+bx*.008+a);
+          ay=sway*.8*Math.cos(now*.00131+bx*.014-by*.009+a);
+        }else if(t===0){
+          bx=p.x;by=p.y;
+          ax=.6*(sx*p.cx+cx*p.sx);ay=.8*(cy*p.cy-sy*p.sy);
+        }else{
+          bx=p.u;by=p.v;
+          ax=.6*(sx*p.cu+cx*p.su);ay=.8*(cy*p.cv-sy*p.sv);
+        }
+        if(reduced){ax=ay=0}
+        if(!pointer&&Math.abs(p.dx)+Math.abs(p.dy)<.015){
+          ctx.fillRect(bx+ax,by+ay,size,size);
+          continue;
+        }
         let x=0,y=0;
         if(pointer&&!reduced){
           const u=bx-pointer.x,v=by-pointer.y,q=(u*u+v*v)/63504;
@@ -64,9 +90,6 @@
           }
         }
         p.dx+=(x-p.dx)*amt;p.dy+=(y-p.dy)*amt;
-        const sway=drift*(1+2.25*p.loose*(1-t));
-        const ax=sway*.6*Math.sin(now*.00107+by*.019+bx*.008+a);
-        const ay=sway*.8*Math.cos(now*.00131+bx*.014-by*.009+a);
         ctx.fillRect(bx+p.dx+ax,by+p.dy+ay,size,size);
       }
     }
@@ -100,6 +123,10 @@
   canvas.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')reset()});
   canvas.addEventListener('pointercancel',reset);
   window.addEventListener('blur',reset);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){cancelAnimationFrame(frame);frame=0;pointer=null}
+    else{last=performance.now();schedule()}
+  });
   quiet.addEventListener('change',reset);dark.addEventListener('change',schedule);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas);
   new ResizeObserver(fit).observe(canvas);fit();
