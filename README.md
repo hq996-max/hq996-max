@@ -1,6 +1,8 @@
 <a href="https://hq996-max.github.io/hq996-max/" title="Switch between Cat and Hug">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./closer-still.svg">
+    <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="./closer-night.avif">
+    <source media="(prefers-color-scheme: light)" type="image/avif" srcset="./closer-day.avif">
     <img width="100%" src="./closer.svg" alt="Hudson Luo · Product designer — A cat catches a butterfly and turns into a hug. Play with the cat.">
   </picture>
 </a>
