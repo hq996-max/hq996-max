@@ -7,10 +7,7 @@
   </picture>
 </a>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./handoff-still.svg">
-  <img width="100%" src="./handoff.svg" alt="Interaction design and data visualization">
-</picture>
+<img width="100%" src="./handoff.svg" alt="Interaction design and data visualization">
 
 Interface design for multi-user systems, with a focus on permissions, state transitions, and error recovery.
 
