@@ -7,7 +7,9 @@
   </picture>
 </a>
 
-<img width="100%" src="./handoff.svg" alt="Interaction design and data visualization">
+<picture>
+  <img width="100%" src="./handoff.svg" alt="Interaction design and data visualization">
+</picture>
 
 Interface design for multi-user systems, with a focus on permissions, state transitions, and error recovery.
 
