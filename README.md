@@ -8,7 +8,8 @@
 </a>
 
 <picture>
-  <img width="100%" src="./handoff.svg" alt="Interaction design and data visualization">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./handoff-still.svg">
+  <img width="100%" src="./handoff.svg" alt="Interaction design and data visualization · HL">
 </picture>
 
 Interface design for multi-user systems, with a focus on permissions, state transitions, and error recovery.
@@ -21,8 +22,3 @@ Interface design for multi-user systems, with a focus on permissions, state tran
 </a>
 
 [Source code](https://github.com/hq996-max/arcfolio) · [Live preview ↗](https://hq996-max.github.io/arcfolio/)
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./signature-still.svg">
-  <img width="100%" src="./signature.svg" alt="HL">
-</picture>
